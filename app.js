@@ -351,38 +351,7 @@
 
   /* ==================== CUSTOM SVG ILLUSTRATIONS ==================== */
   function getMascotSVG() {
-    return `
-      <svg viewBox="0 0 80 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="cpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4FE0EC"/>
-            <stop offset="100%" stop-color="#FF659C"/>
-          </linearGradient>
-        </defs>
-        <circle cx="40" cy="40" r="36" fill="#FFF7FA"/>
-        <!-- Soft aura petals -->
-        <path d="M40 12 C48 16, 54 22, 50 28 C44 26, 36 26, 30 28 C26 22, 32 16, 40 12 Z" fill="#FF77A8"/>
-        <circle cx="24" cy="24" r="5.5" fill="#46D7E4"/>
-        <circle cx="56" cy="24" r="5.5" fill="#46D7E4"/>
-        <!-- Body / lotus pose -->
-        <ellipse cx="40" cy="56" rx="20" ry="11" fill="#FF72A3"/>
-        <path d="M23 56 Q40 46 57 56 Q40 66 23 56 Z" fill="#241B5B" opacity="0.16"/>
-        <!-- Head -->
-        <circle cx="40" cy="36" r="14" fill="#FFE7DC"/>
-        <!-- Hair / hood -->
-        <path d="M26 36 C26 24, 54 24, 54 36 C50 31, 30 31, 26 36 Z" fill="#2BBBC9"/>
-        <!-- Calm closed happy eyes -->
-        <path d="M33 36 Q35.5 38.5 38 36" fill="none" stroke="#241B5B" stroke-width="2" stroke-linecap="round"/>
-        <path d="M42 36 Q44.5 38.5 47 36" fill="none" stroke="#241B5B" stroke-width="2" stroke-linecap="round"/>
-        <!-- Smile & blush -->
-        <circle cx="31.5" cy="39.5" r="2.2" fill="#FF92B4" opacity="0.7"/>
-        <circle cx="48.5" cy="39.5" r="2.2" fill="#FF92B4" opacity="0.7"/>
-        <path d="M37.5 41.5 Q40 43.5 42.5 41.5" fill="none" stroke="#241B5B" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- Heart hands -->
-        <circle cx="40" cy="52" r="5" fill="#3CD2DF"/>
-        <path d="M40 54.5 L37.3 51.8 A1.8 1.8 0 0 1 40 49.6 A1.8 1.8 0 0 1 42.7 51.8 Z" fill="#FFFFFF"/>
-      </svg>
-    `;
+    return `<img src="logo.png" alt="CALMPATH Logo" class="mascot-img" />`;
   }
 
   function getAvatarSVG(bg = '#FCE3EE', hair = '#2E235C') {
