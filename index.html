@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALMPATH — Every Mind Deserves Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="web-shell" id="webShell">
+    <!-- Decorative pastel organic petals -->
+    <div class="bg-petal bg-petal-tr" aria-hidden="true"></div>
+    <div class="bg-petal bg-petal-bl" aria-hidden="true"></div>
+
+    <!-- Shared Website Top Navigation Bar (Hidden on Login, Daily Check-in, Weekly Check) -->
+    <header class="app-topbar hidden" id="appTopbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand" data-nav="home" role="button" tabindex="0">
+          <div class="mascot-badge mascot-sm" aria-hidden="true"></div>
+          <div class="brand-text">
+            <span class="brand-name">CALMPATH</span>
+            <span class="brand-tagline">Every Mind Deserves Care</span>
+          </div>
+        </div>
+
+        <!-- Desktop Website Navigation Links -->
+        <nav class="desktop-nav" id="desktopNav" aria-label="Website Navigation">
+          <button type="button" class="desktop-nav-item active" data-nav="home">Home</button>
+          <button type="button" class="desktop-nav-item" data-nav="learn">Learn</button>
+          <button type="button" class="desktop-nav-item" data-nav="track">Track</button>
+          <button type="button" class="desktop-nav-item" data-nav="counseling">Counseling</button>
+          <button type="button" class="desktop-nav-item" data-nav="profile">Profile</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="sos-btn" id="openSosBtn">
+            <span class="sos-tag">SOS</span>
+            <span>Need help now?</span>
+          </button>
+          <button type="button" class="avatar-btn desktop-only-avatar" data-nav="profile" aria-label="Go to Profile">
+            <div class="avatar-svg-wrap" data-avatar="rose"></div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Responsive Content Viewport -->
+    <main class="screen-viewport" id="screenViewport">
+
+      <!-- ==================== SCREEN 1: LOGIN ==================== -->
+      <section class="screen active" id="screen-login" aria-label="Login">
+        <div class="login-layout">
+          <div class="login-showcase">
+            <div class="login-top-badges">
+              <span class="top-pill pill-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A394" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Preventive Well-being
+              </span>
+              <span class="top-pill pill-lavender">SDG 3 &amp; 17 · Safe &amp; Private</span>
+            </div>
+
+            <div class="login-hero">
+              <div class="mascot-circle-wrap">
+                <div class="mascot-badge mascot-lg"></div>
+              </div>
+              <h1 class="login-brand-title">CALMPATH</h1>
+              <div class="login-brand-pill">EVERY MIND DESERVES CARE</div>
+              <p class="login-showcase-desc">
+                Your private digital companion for daily emotional check-ins, mindful habits, curated clinical guides, and licensed counseling.
+              </p>
+            </div>
+          </div>
+
+          <div class="login-form-col">
+            <div class="card login-card">
+              <h2 class="login-card-title" id="authCardTitle">Welcome to your safe space</h2>
+              <p class="login-card-sub" id="authCardSub">Log in to track your mood, habits, and private counseling.</p>
+
+              <form id="loginForm" class="auth-form" novalidate>
+                <div class="form-group hidden" id="signupNameGroup">
+                  <label for="authNameInput">Full name</label>
+                  <input type="text" id="authNameInput" class="text-input" placeholder="Enter your full name" autocomplete="name" />
+                </div>
+
+                <div class="form-group">
+                  <label for="authEmailInput">Email or phone number</label>
+                  <input type="text" id="authEmailInput" class="text-input" placeholder="Enter your email" autocomplete="username" />
+                </div>
+
+                <div class="form-group">
+                  <div class="label-row">
+                    <label for="authPasswordInput">Password</label>
+                    <button type="button" class="link-pink" id="forgotPwdBtn">Forgot password?</button>
+                  </div>
+                  <div class="input-with-icon">
+                    <input type="password" id="authPasswordInput" class="text-input" placeholder="Enter your password" autocomplete="current-password" />
+                    <button type="button" class="icon-inside-btn" id="togglePwdBtn" aria-label="Toggle password visibility">
+                      <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-navy btn-full" id="authSubmitBtn">
+                  <span id="authSubmitText">Log In</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+
+                <div class="or-divider"><span>or</span></div>
+
+                <button type="button" class="btn-blush btn-full" id="otpLoginBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                  <span>Continue with Google or OTP</span>
+                </button>
+              </form>
+            </div>
+
+            <p class="login-footer-text">
+              <span id="authFooterPrompt">New to CALMPATH?</span>
+              <button type="button" class="link-pink bold" id="toggleAuthModeBtn">Create an account</button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: HOME ==================== -->
+      <section class="screen" id="screen-home" aria-label="Home">
+        <div class="home-greeting-row">
+          <div>
+            <h1 class="greeting-title" id="greetingTitle">Good afternoon, Rose</h1>
+            <p class="greeting-sub">Take a gentle breath—your space is ready.</p>
+          </div>
+          <button type="button" class="avatar-btn mobile-only-avatar" data-nav="profile" aria-label="Go to Profile">
+            <div class="avatar-svg-wrap" data-avatar="rose"></div>
+          </button>
+        </div>
+
+        <div class="home-dashboard-grid">
+          <div class="home-col-primary">
+            <!-- Mood Check Card -->
+            <div class="card mood-card">
+              <div class="card-header-row">
+                <h2 class="card-title">How are you feeling today?</h2>
+                <span class="pill-badge pill-outline" id="homeCheckinBadge">0 of 8 questions</span>
+              </div>
+
+              <div class="mood-grid" id="moodSelector">
+                <button type="button" class="mood-tile" data-mood="Low" data-score="2">
+                  <span class="mood-face mood-low"></span>
+                  <span>Low</span>
+                </button>
+                <button type="button" class="mood-tile" data-mood="Meh" data-score="3">
+                  <span class="mood-face mood-meh"></span>
+                  <span>Meh</span>
+                </button>
+                <button type="button" class="mood-tile" data-mood="Okay" data-score="3.5">
+                  <span class="mood-face mood-okay"></span>
+                  <span>Okay</span>
+                </button>
+                <button type="button" class="mood-tile active" data-mood="Good" data-score="4.2">
+                  <span class="mood-face mood-good"></span>
+                  <span>Good</span>
+                </button>
+                <button type="button" class="mood-tile" data-mood="Great" data-score="4.9">
+                  <span class="mood-face mood-great"></span>
+                  <span>Great</span>
+                </button>
+              </div>
+
+              <p class="mood-helper-text" id="moodHelperText">Complete your 2-minute daily check-in to save today's mood.</p>
+
+              <div class="card-actions-row">
+                <button type="button" class="btn-soft-outline" data-nav="weekly-check">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+                  <span>Weekly check</span>
+                </button>
+                <button type="button" class="btn-navy flex-1" data-nav="daily-checkin" id="homeStartDailyBtn">
+                  Start Daily Check-in
+                </button>
+              </div>
+            </div>
+
+            <!-- Weekly Insight Banner -->
+            <div class="insight-banner">
+              <div class="insight-icon-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#D93D76"><path d="M12 2l2.1 6.3L20.5 10l-6.4 1.7L12 18l-2.1-6.3L3.5 10l6.4-1.7L12 2z"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
+              </div>
+              <div>
+                <h3 class="insight-title">Weekly Insight</h3>
+                <p class="insight-desc">Mood felt lighter on outdoor-break days—try a 10-min afternoon walk today.</p>
+              </div>
+            </div>
+
+            <!-- 3 Shortcut Cards -->
+            <div class="shortcuts-grid">
+              <button type="button" class="shortcut-card" id="shortcutWatchVideo">
+                <span class="shortcut-circle sc-cyan">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18A4B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="#18A4B4"/></svg>
+                </span>
+                <span>Watch video</span>
+              </button>
+              <button type="button" class="shortcut-card" data-nav="track">
+                <span class="shortcut-circle sc-lavender">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5D4EA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 4"/><path d="M10 15l2-5 4 1 2 3"/></svg>
+                </span>
+                <span>Track activity</span>
+              </button>
+              <button type="button" class="shortcut-card" data-nav="counseling">
+                <span class="shortcut-circle sc-pink">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8376B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                </span>
+                <span>Counselor</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-col-secondary">
+            <!-- Mood Statistics Chart Card -->
+            <div class="card stats-card">
+              <div class="stats-header">
+                <div>
+                  <h2 class="card-title">Mood statistics</h2>
+                  <p class="card-sub" id="moodStatsSubtitle">Dec 8 – Dec 14 · Steady upward trend</p>
+                </div>
+                <div class="segmented-pill" id="moodPeriodToggle">
+                  <button type="button" class="seg-btn active" data-period="week">Week</button>
+                  <button type="button" class="seg-btn" data-period="month">Month</button>
+                </div>
+              </div>
+              <div class="chart-box" id="homeMoodChart"></div>
+            </div>
+
+            <!-- 4 Metric Pills Row -->
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <span class="metric-icon icon-streak">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#18A4B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-7 2 1 4 3.5 4 7a8 8 0 1 1-16 0c0-4 3-7 8-10z"/></svg>
+                </span>
+                <strong class="metric-val" id="homeStreakVal">7d</strong>
+                <span class="metric-lbl">Streak</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-icon icon-mood">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E0447E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </span>
+                <strong class="metric-val" id="homeMoodVal">4.2</strong>
+                <span class="metric-lbl">Mood</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-icon icon-sleep">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B5BA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <strong class="metric-val">7.4h</strong>
+                <span class="metric-lbl">Sleep</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-icon icon-active">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#238896" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 4"/><path d="M10 15l2-5 4 1 2 3"/></svg>
+                </span>
+                <strong class="metric-val" id="homeActiveVal">45m</strong>
+                <span class="metric-lbl">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: DAILY CHECK-IN ==================== -->
+      <section class="screen screen-focused" id="screen-daily-checkin" aria-label="Daily Check-in">
+        <div class="flow-topbar">
+          <button type="button" class="back-circle-btn" data-nav="home" aria-label="Back to Home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231A5C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div class="flow-title-group">
+            <div class="mascot-badge mascot-xs" aria-hidden="true"></div>
+            <span class="flow-title">Daily Check-in</span>
+          </div>
+          <span class="pill-badge pill-cyan" id="dailyStepCounter">Q1 / 8</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="dailyProgressBar" style="width: 12.5%;"></div>
+        </div>
+
+        <div class="flow-tabs-pill" id="dailyFlowTabs">
+          <button type="button" class="flow-tab active" data-tab="questions">Questions</button>
+          <button type="button" class="flow-tab" data-tab="review">Review &amp; Sync</button>
+          <button type="button" class="flow-tab" data-tab="summary">Summary</button>
+        </div>
+
+        <div class="flow-body-center">
+          <div class="card question-card" id="dailyCardContent">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <p class="flow-footer-note">2-minute gentle reflection · Saved privately</p>
+      </section>
+
+      <!-- ==================== SCREEN 4: WEEKLY WELL-BEING CHECK ==================== -->
+      <section class="screen screen-focused" id="screen-weekly-check" aria-label="Weekly Well-being Check">
+        <div class="flow-topbar">
+          <button type="button" class="back-circle-btn" data-nav="home" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231A5C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div class="flow-title-group">
+            <div class="mascot-badge mascot-xs" aria-hidden="true"></div>
+            <span class="flow-title">Weekly Well-being Check</span>
+          </div>
+          <span class="pill-badge pill-cyan" id="weeklyStepCounter">1 of 5</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="weeklyProgressBar" style="width: 20%;"></div>
+        </div>
+
+        <div class="flow-tabs-pill two-cols" id="weeklyFlowTabs">
+          <button type="button" class="flow-tab active" data-tab="questions">5 Questions</button>
+          <button type="button" class="flow-tab" data-tab="result">Result &amp; Next Steps</button>
+        </div>
+
+        <div class="flow-body-center">
+          <div class="card question-card" id="weeklyCardContent">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <p class="flow-footer-note">This is a self-check, not a medical diagnosis.</p>
+      </section>
+
+      <!-- ==================== SCREEN 5: LEARN ==================== -->
+      <section class="screen" id="screen-learn" aria-label="Learn and Unwind">
+        <div class="section-header-row">
+          <h1 class="page-title">Learn &amp; unwind</h1>
+          <span class="pill-badge pill-cyan-soft">
+            <span class="dot-cyan"></span>
+            Curated Library
+          </span>
+        </div>
+
+        <div class="learn-toolbar">
+          <div class="search-pill-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A809E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="learnSearchInput" class="search-input" placeholder="Search psychology books, stress, burnout..." />
+          </div>
+
+          <div class="segmented-bar" id="learnTabs">
+            <button type="button" class="seg-tab active" data-filter="all">All</button>
+            <button type="button" class="seg-tab" data-filter="books">Books <span class="tab-dot"></span></button>
+            <button type="button" class="seg-tab" data-filter="videos">Videos</button>
+          </div>
+        </div>
+
+        <div class="learn-columns" id="learnColumns">
+          <div id="learnBooksSection">
+            <div class="sub-header-row">
+              <h2 class="sub-title">Psychology Books</h2>
+              <span class="pill-badge pill-blush-text">Member Exclusive</span>
+            </div>
+
+            <div class="learn-list" id="learnBooksList"></div>
+          </div>
+
+          <div id="learnVideosSection">
+            <div class="sub-header-row">
+              <h2 class="sub-title">Guided videos</h2>
+              <span class="muted-label">Quick audio &amp; visual</span>
+            </div>
+
+            <div class="learn-list" id="learnVideosList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 6: TRACK ==================== -->
+      <section class="screen" id="screen-track" aria-label="Track">
+        <div class="section-header-row">
+          <h1 class="page-title">Your gentle rhythm</h1>
+          <span class="pill-badge pill-pink-soft" id="trackStreakPill">5-day streak</span>
+        </div>
+
+        <div class="card plan-banner-card">
+          <div class="plan-top-row">
+            <span class="pill-badge pill-gradient-outline">Your recommended plan this week</span>
+            <button type="button" class="btn-navy-xs" data-nav="weekly-check">Self-check</button>
+          </div>
+          <p class="plan-desc">Your mood dipped on low-sleep days—try a light evening walk and winding down 20 min earlier.</p>
+        </div>
+
+        <div class="track-dashboard-grid">
+          <div class="card checklist-card">
+            <div class="card-header-row">
+              <h2 class="card-title">Today's checklist</h2>
+              <span class="pink-counter" id="checklistCounter">3 of 6 done</span>
+            </div>
+            <div class="checklist-grid" id="habitChecklistGrid"></div>
+          </div>
+
+          <div class="card stats-card">
+            <div class="stats-header">
+              <h2 class="card-title">Mood &amp; activity</h2>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot-pink"></i> Mood</span>
+                <span class="legend-item"><i class="dot-cyan"></i> Activity</span>
+              </div>
+            </div>
+            <div class="chart-box" id="trackDualChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 7: COUNSELING ==================== -->
+      <section class="screen" id="screen-counseling" aria-label="Counseling">
+        <div class="section-header-row">
+          <h1 class="page-title">Counseling</h1>
+          <div class="segmented-pill" id="counselingViewToggle">
+            <button type="button" class="seg-btn active" data-cview="psychologists">Psychologists</button>
+            <button type="button" class="seg-btn" data-cview="sessions">My Sessions</button>
+          </div>
+        </div>
+
+        <div class="counseling-top-bar">
+          <div class="info-action-row">
+            <div class="info-pill-box box-cyan">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F6F8B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Private &amp; confidential</span>
+            </div>
+            <button type="button" class="info-pill-box box-coral" id="counselingCrisisBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B93048" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Crisis hotline</span>
+            </button>
+          </div>
+
+          <div class="filter-chips-row" id="counselingChips">
+            <button type="button" class="chip-btn active" data-chip="all">All</button>
+            <button type="button" class="chip-btn" data-chip="affordable">Affordable</button>
+            <button type="button" class="chip-btn" data-chip="stress">Stress &amp; Anxiety</button>
+            <button type="button" class="chip-btn" data-chip="chat">Chat / Video</button>
+          </div>
+        </div>
+
+        <div id="psychologistsSection">
+          <div class="psychologists-list" id="psychologistsList"></div>
+        </div>
+
+        <div id="mySessionsSection" class="hidden">
+          <div class="sessions-list" id="mySessionsList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 8: PROFILE ==================== -->
+      <section class="screen" id="screen-profile" aria-label="Profile">
+        <div class="card profile-user-card">
+          <div class="profile-user-left">
+            <div class="avatar-svg-wrap avatar-lg" data-avatar="rose"></div>
+            <div>
+              <h2 class="profile-name" id="profileUserName">Rose Park</h2>
+              <p class="profile-role" id="profileUserRole">Candidate · PT Nusantara Kreatif · Jakarta</p>
+            </div>
+          </div>
+          <span class="pill-badge pill-cyan-soft" id="profileStreakBadge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#18A4B4"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-7 2 1 4 3.5 4 7a8 8 0 1 1-16 0c0-4 3-7 8-10z"/></svg>
+            7d streak
+          </span>
+        </div>
+
+        <div class="profile-grid">
+          <div class="card precompany-card">
+            <div class="card-header-row">
+              <span class="pill-badge pill-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A394" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Pre-Company Test
+              </span>
+              <span class="muted-label">By CALMPATH</span>
+            </div>
+            <h2 class="precompany-title">Measure your psychological readiness before joining</h2>
+            <p class="precompany-sub">In-app evaluation of cognition, personality, resilience, and fit.</p>
+
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <span class="pillar-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#392F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54z"/></svg>
+                </span>
+                <div>
+                  <strong>Cognitive</strong>
+                  <span>Logic &amp; focus</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#188C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <strong>Personality</strong>
+                  <span>Traits &amp; style</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B63C6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <div>
+                  <strong>Work Resilience</strong>
+                  <span>Stress endurance</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D4199" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <div>
+                  <strong>Culture &amp; Job Fit</strong>
+                  <span>Team alignment</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-navy btn-full" id="startPreCompanyBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+              <span id="preCompanyBtnLabel">Start pre-company test (5 min)</span>
+            </button>
+          </div>
+
+          <div class="profile-side-col">
+            <div class="card privacy-card">
+              <div class="card-header-row">
+                <span class="pill-badge pill-lavender">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4A3D8F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  SDG 3 &amp; 17 · Company Program
+                </span>
+                <span class="teal-label">Anonymous only</span>
+              </div>
+              <h2 class="privacy-title">Share anonymous well-being data?</h2>
+
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span><strong>Mood trend</strong> · Weekly avg</span>
+                  <input type="checkbox" class="switch-input" id="shareMoodToggle" checked />
+                  <span class="switch-slider"></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Activity</strong> · Mindfulness min</span>
+                  <input type="checkbox" class="switch-input" id="shareActivityToggle" checked />
+                  <span class="switch-slider"></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Participation</strong> · Check-in count</span>
+                  <input type="checkbox" class="switch-input" id="shareParticipationToggle" />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="privacy-footer-row">
+                <span class="lock-note">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6E6582" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Individual answers never shared
+                </span>
+                <button type="button" class="btn-lavender-sm" id="savePrivacyBtn">Save</button>
+              </div>
+            </div>
+
+            <div class="profile-bottom-actions">
+              <button type="button" class="profile-action-btn" data-nav="weekly-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18A4B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>Weekly check</span>
+              </button>
+              <button type="button" class="profile-action-btn" id="signOutBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D93D76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (Shown on screens < 860px) -->
+    <nav class="bottom-nav hidden" id="bottomNav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-nav="home">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="learn">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span>Learn</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="track">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </span>
+        <span>Track</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="counseling">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <span>Counseling</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="profile">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Global Interactive Modal -->
+    <div class="modal-backdrop hidden" id="appModal" role="dialog" aria-modal="true">
+      <div class="modal-sheet" id="modalSheet">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTitle">Modal Title</h3>
+          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-banner hidden" id="toastBanner" role="status"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
