@@ -1,155 +1,25 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'calmpath_app_state_v1';
+  const STORAGE_KEY = 'calmpath_app_state_v2';
+  const I18N = window.CALMPATH_I18N;
 
-  /* ==================== DEFAULT DATA & STATE ==================== */
-  const DAILY_QUESTIONS = [
-    {
-      category: 'Emotional tone',
-      question: 'How steady has your mood felt since waking up today?',
-      options: [
-        'Steady & calm',
-        'Mostly okay, slight ups and downs',
-        'Tense or easily overwhelmed',
-        'Low energy or drained'
-      ]
-    },
-    {
-      category: 'Energy level',
-      question: 'How would you describe your physical & mental energy right now?',
-      options: [
-        'Refreshed and focused',
-        'Manageable, pacing myself',
-        'A bit sluggish or unfocused',
-        'Exhausted and needing rest'
-      ]
-    },
-    {
-      category: 'Stress load',
-      question: 'How heavy do your tasks or deadlines feel today?',
-      options: [
-        'Light and clear',
-        'Busy, but under control',
-        'Pressured with tight timelines',
-        'Overwhelming and hard to prioritize'
-      ]
-    },
-    {
-      category: 'Sleep quality',
-      question: 'How restorative was your sleep last night?',
-      options: [
-        'Deep and uninterrupted (7+ hrs)',
-        'Decent, woke up briefly',
-        'Light or restless sleep',
-        'Very short or poor sleep'
-      ]
-    },
-    {
-      category: 'Social connection',
-      question: 'How connected do you feel with people around you today?',
-      options: [
-        'Supported and understood',
-        'Neutral, keeping to myself comfortably',
-        'Slightly distant or hesitant',
-        'Lonely or disconnected'
-      ]
-    },
-    {
-      category: 'Mindfulness',
-      question: 'Have you taken a short pause or mindful breath today?',
-      options: [
-        'Yes, took intentional breaks',
-        'Brief pause between tasks',
-        'Not yet, been rushing non-stop',
-        'Forgot to pause at all'
-      ]
-    },
-    {
-      category: 'Body signals',
-      question: 'Are you noticing any physical tension (shoulders, jaw, or headache)?',
-      options: [
-        'Relaxed and comfortable',
-        'Mild stiffness only',
-        'Noticeable tightness in neck/shoulders',
-        'Strong tension or fatigue'
-      ]
-    },
-    {
-      category: 'Gentle intention',
-      question: 'What small act of care would help you most today?',
-      options: [
-        'A 10-minute walk outdoors',
-        'Hydrating & stretching gently',
-        'Setting a firm boundary after work',
-        'Winding down early tonight'
-      ]
-    }
-  ];
-
-  const WEEKLY_QUESTIONS = [
-    {
-      category: 'Mood',
-      question: 'Over the past week, how often have you felt cheerful and in good spirits?'
-    },
-    {
-      category: 'Calm',
-      question: 'Over the past week, how often have you felt calm and relaxed?'
-    },
-    {
-      category: 'Energy',
-      question: 'Over the past week, how often have you felt active and vigorous?'
-    },
-    {
-      category: 'Sleep',
-      question: 'Over the past week, how often did you wake up feeling fresh and rested?'
-    },
-    {
-      category: 'Interest',
-      question: 'Over the past week, how often has your daily life been filled with things that interest you?'
-    }
-  ];
-
-  const WEEKLY_SCALE = [
-    { label: 'Never', score: 1 },
-    { label: 'Rarely', score: 2 },
-    { label: 'Sometimes', score: 3 },
-    { label: 'Often', score: 4 },
-    { label: 'Always', score: 5 }
-  ];
+  /* ==================== STRUCTURAL DATA ==================== */
+  const WEEKLY_SCORES = [1, 2, 3, 4, 5];
 
   const BOOKS_DATA = [
     {
       id: 'burnout-reset',
-      badge: 'Clinical Guide',
-      readTime: '12 min read',
-      title: 'The Burnout Reset: Boundaries',
       author: 'Dr. Nadia Kusuma, M.Psi., Psikolog',
       coverStyle: 'navy',
       coverText: 'COGNITIVE\nRESET',
-      featured: true,
-      summary: 'A practical clinical framework to spot early emotional exhaustion, protect recovery windows, and communicate healthy boundaries without guilt.',
-      chapters: [
-        '1. Recognizing Quiet Exhaustion: Burnout rarely arrives overnight. It begins as emotional flatness, Sunday dread, and reduced recovery after normal sleep.',
-        '2. The 3-Layer Boundary Matrix: Separate urgent work from noisy expectations. Use clear "time-boxed availability" statements with teammates.',
-        '3. Micro-Recovery Rituals: Two 8-minute screen-free transitions per day lower baseline cortisol and restore prefrontal focus.'
-      ]
+      featured: true
     },
     {
       id: 'emotional-regulation',
-      badge: 'Exclusive',
-      readTime: '8 min read',
-      title: 'Emotional Regulation',
-      author: 'HIMPSI Clinical Press · 8 min read',
       coverStyle: 'teal',
       coverText: '',
-      featured: false,
-      summary: 'Evidence-based grounding and cognitive reframing tools curated with licensed Indonesian clinical psychologists.',
-      chapters: [
-        '1. Name It to Tame It: Labeling an emotion ("I notice tightness and worry") shifts activity from the amygdala toward executive regulation.',
-        '2. The 90-Second Physiological Wave: Most acute stress surges peak and subside within 90 seconds when not fueled by rumination.',
-        '3. Compassionate Reframing: Replace harsh self-criticism with objective, supportive self-talk.'
-      ]
+      featured: false
     }
   ];
 
@@ -157,22 +27,14 @@
     {
       id: 'deadline-overwhelm',
       duration: '4:20',
-      tag: 'Stress relief',
-      title: 'Calming deadline overwhelm',
-      subtitle: '4:20 · Guided grounding',
       progress: 0,
-      hasProgressBar: false,
-      breathCycle: 'Inhale 4s · Hold 2s · Exhale 6s'
+      hasProgressBar: false
     },
     {
       id: 'mindful-breath',
       duration: '3:00',
-      tag: 'Mindfulness',
-      title: '3-min mindful breath',
-      subtitle: '1:15 left · 65%',
       progress: 65,
-      hasProgressBar: true,
-      breathCycle: 'Inhale 4s · Hold 4s · Exhale 4s'
+      hasProgressBar: true
     }
   ];
 
@@ -181,94 +43,44 @@
       id: 'nadia',
       name: 'Dr. Nadia Kusuma, M.Psi',
       rating: '4.9',
-      meta: 'Anxiety · Burnout · Today 15:00 WIB',
-      price: 'Affordable · Rp 75k',
       tags: ['affordable', 'stress', 'chat'],
       avatarColor: '#F7C6D9',
       hairColor: '#2B215A',
-      bio: 'Clinical psychologist with 8+ years specializing in workplace burnout, generalized anxiety, and cognitive behavioral therapy (CBT).',
-      modes: ['Chat', 'Video'],
       slots: ['Today 15:00 WIB', 'Today 17:30 WIB', 'Tomorrow 09:30 WIB']
     },
     {
       id: 'dimas',
       name: 'Dimas Prasetyo, M.Psi',
       rating: '4.8',
-      meta: 'Stress · Career · Tomorrow 10:00 WIB',
-      price: 'Affordable · Rp 65k',
       tags: ['affordable', 'stress', 'chat'],
       avatarColor: '#BFEAF2',
       hairColor: '#241B5B',
-      bio: 'Industrial & counseling psychologist helping early-career professionals and job candidates navigate transitions and stress resilience.',
-      modes: ['Chat', 'Video'],
       slots: ['Tomorrow 10:00 WIB', 'Tomorrow 14:00 WIB', 'Thu 16:00 WIB']
     },
     {
       id: 'putri',
       name: 'Putri Wulandari, M.Psi',
       rating: '4.9',
-      meta: 'Relationships · Self-care · Today 19:00',
-      price: 'Affordable · Rp 80k',
       tags: ['affordable', 'chat'],
       avatarColor: '#E5DCFA',
       hairColor: '#3A2B6B',
-      bio: 'Mindfulness-based counselor focusing on interpersonal boundaries, self-compassion, and sustainable daily routines.',
-      modes: ['Chat', 'Video'],
       slots: ['Today 19:00 WIB', 'Tomorrow 11:00 WIB', 'Fri 18:00 WIB']
     }
   ];
 
   const DEFAULT_HABITS = [
-    { id: 'workout', title: 'Light workout', target: '15 / 15m', done: true },
-    { id: 'stretching', title: 'Stretching', target: '10 / 10m', done: true },
-    { id: 'walk', title: 'Evening walk', target: '8 / 15m', done: false },
-    { id: 'water', title: 'Water intake', target: '6 / 6 cups', done: true },
-    { id: 'sleep', title: 'Sleep time', target: '22:30 WIB', done: false },
-    { id: 'meals', title: 'Balanced meals', target: '2 / 3 meals', done: false }
-  ];
-
-  const PRE_COMPANY_QUESTIONS = [
-    {
-      pillar: 'Cognitive',
-      q: 'When given multiple conflicting priorities at work, what is your first step?',
-      options: [
-        'Map impact vs. urgency and clarify expectations',
-        'Start immediately on the quickest task',
-        'Ask a teammate to take over one task'
-      ]
-    },
-    {
-      pillar: 'Personality',
-      q: 'In team collaboration, which style best describes you?',
-      options: [
-        'Structured communicator who aligns goals early',
-        'Flexible supporter who adapts to team flow',
-        'Independent problem-solver who works quietly'
-      ]
-    },
-    {
-      pillar: 'Work Resilience',
-      q: 'After receiving unexpected constructive feedback, how do you typically respond?',
-      options: [
-        'Reflect calmly and turn it into clear next steps',
-        'Feel tense briefly, then review objectively',
-        'Worry about it for the rest of the day'
-      ]
-    },
-    {
-      pillar: 'Culture & Job Fit',
-      q: 'What workplace habit helps you thrive long-term?',
-      options: [
-        'Psychological safety and transparent feedback',
-        'Fast-paced autonomy with clear outcomes',
-        'Predictable routines and steady mentoring'
-      ]
-    }
+    { id: 'workout', done: true },
+    { id: 'stretching', done: true },
+    { id: 'walk', done: false },
+    { id: 'water', done: true },
+    { id: 'sleep', done: false },
+    { id: 'meals', done: false }
   ];
 
   function createInitialState() {
     return {
       currentScreen: 'login',
+      language: 'en',
       user: {
         name: 'Rose Park',
         firstName: 'Rose',
@@ -282,7 +94,7 @@
       dailyCheckin: {
         step: 0,
         tab: 'questions',
-        answers: Array(DAILY_QUESTIONS.length).fill(null),
+        answers: Array(8).fill(null),
         completed: false
       },
       weeklyCheck: {
@@ -321,16 +133,20 @@
       if (!raw) return createInitialState();
       const parsed = JSON.parse(raw);
       const base = createInitialState();
+      const validLang = I18N.UI[parsed.language] ? parsed.language : 'en';
       return {
         ...base,
         ...parsed,
+        language: validLang,
         user: { ...base.user, ...(parsed.user || {}) },
         dailyCheckin: { ...base.dailyCheckin, ...(parsed.dailyCheckin || {}) },
         weeklyCheck: { ...base.weeklyCheck, ...(parsed.weeklyCheck || {}) },
         learn: { ...base.learn, ...(parsed.learn || {}) },
         counseling: { ...base.counseling, ...(parsed.counseling || {}) },
         privacy: { ...base.privacy, ...(parsed.privacy || {}) },
-        habits: Array.isArray(parsed.habits) && parsed.habits.length === 6 ? parsed.habits : base.habits
+        habits: Array.isArray(parsed.habits) && parsed.habits.length === 6
+          ? base.habits.map((def, i) => ({ id: def.id, done: Boolean(parsed.habits[i]?.done) }))
+          : base.habits
       };
     } catch {
       return createInitialState();
@@ -349,7 +165,107 @@
     }
   }
 
-  /* ==================== CUSTOM SVG ILLUSTRATIONS ==================== */
+  /* ==================== I18N HELPERS ==================== */
+  function getLang() {
+    return I18N.UI[state.language] ? state.language : 'en';
+  }
+
+  function t(key, vars = {}) {
+    const lang = getLang();
+    let str = I18N.UI[lang][key] ?? I18N.UI.en[key] ?? key;
+    Object.keys(vars).forEach((k) => {
+      str = str.replaceAll(`{${k}}`, vars[k]);
+    });
+    return str;
+  }
+
+  function getMoodLabel(moodKey) {
+    const keyMap = {
+      Low: 'moodLow',
+      Meh: 'moodMeh',
+      Okay: 'moodOkay',
+      Good: 'moodGood',
+      Great: 'moodGreat'
+    };
+    return t(keyMap[moodKey] || 'moodGood');
+  }
+
+  function renderLanguageControls() {
+    const lang = getLang();
+    const meta = I18N.LANG_META.find((m) => m.code === lang) || I18N.LANG_META[0];
+    document.getElementById('langCurrentCode').textContent = meta.short;
+    const profileBadge = document.getElementById('profileLangBadge');
+    if (profileBadge) profileBadge.textContent = meta.short;
+
+    const menuEl = document.getElementById('langMenu');
+    if (menuEl) {
+      menuEl.innerHTML = I18N.LANG_META.map((item) => `
+        <button type="button" class="lang-option ${item.code === lang ? 'active' : ''}" data-set-lang="${item.code}" role="option" aria-selected="${item.code === lang}">
+          <span>${item.native}</span>
+          <span class="lang-option-code">${item.short}</span>
+        </button>
+      `).join('');
+    }
+
+    const gridEl = document.getElementById('profileLangGrid');
+    if (gridEl) {
+      gridEl.innerHTML = I18N.LANG_META.map((item) => `
+        <button type="button" class="lang-card-btn ${item.code === lang ? 'active' : ''}" data-set-lang="${item.code}">
+          <span>${item.native}</span>
+          <span class="lang-card-code">${item.short}</span>
+        </button>
+      `).join('');
+    }
+
+    const loginLangEl = document.getElementById('loginLangBar');
+    if (loginLangEl) {
+      loginLangEl.innerHTML = I18N.LANG_META.map((item) => `
+        <button type="button" class="login-lang-btn ${item.code === lang ? 'active' : ''}" data-set-lang="${item.code}">
+          <span>${item.native}</span>
+        </button>
+      `).join('');
+    }
+  }
+
+  function applyStaticTranslations() {
+    const lang = getLang();
+    document.documentElement.lang = lang;
+    document.title = t('pageTitle');
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder));
+    });
+
+    renderAuthTexts();
+    renderLanguageControls();
+  }
+
+  function setLanguage(langCode) {
+    if (!I18N.UI[langCode]) return;
+    state.language = langCode;
+    saveState();
+    applyStaticTranslations();
+
+    const s = state.currentScreen;
+    if (s === 'home') renderHome();
+    if (s === 'daily-checkin') renderDailyCheckin();
+    if (s === 'weekly-check') renderWeeklyCheck();
+    if (s === 'learn') renderLearn();
+    if (s === 'track') renderTrack();
+    if (s === 'counseling') renderCounseling();
+    if (s === 'profile') renderProfile();
+
+    const meta = I18N.LANG_META.find((m) => m.code === langCode);
+    showToast(t('langChangedToast', { lang: meta ? meta.native : langCode }));
+  }
+
+  /* ==================== CUSTOM ILLUSTRATIONS ==================== */
   function getMascotSVG() {
     return `<img src="logo.png" alt="CALMPATH Logo" class="mascot-img" />`;
   }
@@ -441,7 +357,7 @@
       btn.classList.toggle('active', btn.dataset.nav === screenName);
     });
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
 
     if (screenName === 'home') renderHome();
     if (screenName === 'daily-checkin') renderDailyCheckin();
@@ -453,6 +369,16 @@
   }
 
   /* ==================== AUTH / LOGIN ==================== */
+  function renderAuthTexts() {
+    const isSignup = authMode === 'signup';
+    document.getElementById('signupNameGroup').classList.toggle('hidden', !isSignup);
+    document.getElementById('authCardTitle').textContent = isSignup ? t('signupTitle') : t('loginTitle');
+    document.getElementById('authCardSub').textContent = isSignup ? t('signupSub') : t('loginSub');
+    document.getElementById('authSubmitText').textContent = isSignup ? t('btnCreateAccount') : t('btnLogin');
+    document.getElementById('authFooterPrompt').textContent = isSignup ? t('alreadyHaveAccount') : t('newToCalmpath');
+    document.getElementById('toggleAuthModeBtn').textContent = isSignup ? t('loginInsteadLink') : t('createAccountLink');
+  }
+
   function bindAuth() {
     const form = document.getElementById('loginForm');
     const toggleModeBtn = document.getElementById('toggleAuthModeBtn');
@@ -466,19 +392,7 @@
 
     toggleModeBtn.addEventListener('click', () => {
       authMode = authMode === 'login' ? 'signup' : 'login';
-      const isSignup = authMode === 'signup';
-      document.getElementById('signupNameGroup').classList.toggle('hidden', !isSignup);
-      document.getElementById('authCardTitle').textContent = isSignup
-        ? 'Create your safe space'
-        : 'Welcome to your safe space';
-      document.getElementById('authCardSub').textContent = isSignup
-        ? 'Join CALMPATH to track moods, gentle habits, and counseling.'
-        : 'Log in to track your mood, habits, and private counseling.';
-      document.getElementById('authSubmitText').textContent = isSignup ? 'Create Account' : 'Log In';
-      document.getElementById('authFooterPrompt').textContent = isSignup
-        ? 'Already have an account?'
-        : 'New to CALMPATH?';
-      toggleModeBtn.textContent = isSignup ? 'Log in instead' : 'Create an account';
+      renderAuthTexts();
     });
 
     form.addEventListener('submit', (e) => {
@@ -503,20 +417,20 @@
 
       if (emailVal) state.user.email = emailVal;
       saveState();
-      showToast(`Welcome back, ${state.user.firstName}!`);
+      showToast(t('welcomeBackToast', { name: state.user.firstName }));
       navigateTo('home');
     });
 
     document.getElementById('forgotPwdBtn').addEventListener('click', () => {
       openModal(
-        'Reset Password',
-        `<p>Enter your registered email or phone number and we'll send a private recovery link.</p>
+        t('resetPwdTitle'),
+        `<p>${t('resetPwdDesc')}</p>
          <input type="email" id="resetEmailField" class="text-input" placeholder="rose.park@calmpath.id" />
-         <button type="button" class="btn-navy btn-full" id="sendResetBtn">Send Recovery Link</button>`,
+         <button type="button" class="btn-navy btn-full" id="sendResetBtn">${t('sendRecoveryBtn')}</button>`,
         (body) => {
           body.querySelector('#sendResetBtn').addEventListener('click', () => {
             closeModal();
-            showToast('Recovery link sent to your inbox');
+            showToast(t('recoverySentToast'));
           });
         }
       );
@@ -524,21 +438,21 @@
 
     document.getElementById('otpLoginBtn').addEventListener('click', () => {
       openModal(
-        'Continue with Google or OTP',
-        `<p>Choose an instant sign-in method for your private account.</p>
-         <button type="button" class="btn-blush btn-full" id="googleQuickBtn">Continue as Rose Park (Google)</button>
-         <button type="button" class="btn-navy btn-full" id="otpQuickBtn">Send 6-digit WhatsApp / SMS OTP</button>`,
+        t('otpModalTitle'),
+        `<p>${t('otpModalDesc')}</p>
+         <button type="button" class="btn-blush btn-full" id="googleQuickBtn">${t('googleQuickBtn')}</button>
+         <button type="button" class="btn-navy btn-full" id="otpQuickBtn">${t('otpQuickBtn')}</button>`,
         (body) => {
           body.querySelector('#googleQuickBtn').addEventListener('click', () => {
             state.user.name = 'Rose Park';
             state.user.firstName = 'Rose';
             closeModal();
-            showToast('Signed in with Google');
+            showToast(t('signedInGoogleToast'));
             navigateTo('home');
           });
           body.querySelector('#otpQuickBtn').addEventListener('click', () => {
             closeModal();
-            showToast('OTP verified · Signed in!');
+            showToast(t('signedInOtpToast'));
             navigateTo('home');
           });
         }
@@ -563,17 +477,18 @@
   function renderHomeMoodChart() {
     const container = document.getElementById('homeMoodChart');
     const isWeek = state.moodPeriod === 'week';
+    const lang = getLang();
 
     const labels = isWeek
-      ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-      : ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'Now'];
+      ? I18N.UI[lang].daysWeek
+      : I18N.UI[lang].weeksMonth;
     const values = isWeek
       ? [3.3, 3.8, 3.2, 4.0, 3.9, 4.4, state.moodScore]
       : [3.1, 3.4, 3.6, 3.5, 4.0, 4.1, state.moodScore];
 
     document.getElementById('moodStatsSubtitle').textContent = isWeek
-      ? 'Dec 8 – Dec 14 · Steady upward trend'
-      : 'Nov – Dec · +18% emotional steadiness';
+      ? t('moodStatsWeekSub')
+      : t('moodStatsMonthSub');
 
     const W = 320;
     const H = 104;
@@ -643,7 +558,7 @@
     const doneCount = state.habits.filter((h) => h.done).length;
     const todayAct = Math.round(2.5 + (doneCount / 6) * 2.3);
 
-    const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const labels = I18N.UI[getLang()].daysWeek;
     const moodVals = [3.1, 3.6, 3.2, 4.0, 4.1, 4.4, state.moodScore];
     const actVals = [2.6, 3.5, 3.8, 3.5, 4.3, 4.2, todayAct];
 
@@ -682,20 +597,23 @@
   /* ==================== SCREEN 2: HOME ==================== */
   function renderHome() {
     const hour = new Date().getHours();
-    const partOfDay = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
-    document.getElementById('greetingTitle').textContent = `Good ${partOfDay}, ${state.user.firstName}`;
+    const partKey = hour < 12 ? 'partMorning' : hour < 18 ? 'partAfternoon' : 'partEvening';
+    document.getElementById('greetingTitle').textContent = t('greeting', {
+      part: t(partKey),
+      name: state.user.firstName
+    });
 
     const answeredCount = state.dailyCheckin.answers.filter((a) => a !== null).length;
-    document.getElementById('homeCheckinBadge').textContent = `${answeredCount} of 8 questions`;
+    document.getElementById('homeCheckinBadge').textContent = t('questionsProgress', { n: answeredCount });
     document.getElementById('homeStartDailyBtn').textContent = state.dailyCheckin.completed
-      ? 'View Daily Summary'
+      ? t('viewDailySummary')
       : answeredCount > 0
-        ? 'Resume Daily Check-in'
-        : 'Start Daily Check-in';
+        ? t('resumeDailyCheckin')
+        : t('startDailyCheckin');
 
     document.getElementById('moodHelperText').textContent = state.dailyCheckin.completed
-      ? `Today's mood (${state.selectedMood}) is saved privately.`
-      : "Complete your 2-minute daily check-in to save today's mood.";
+      ? t('moodSavedHelper', { mood: getMoodLabel(state.selectedMood) })
+      : t('moodDefaultHelper');
 
     document.querySelectorAll('#moodSelector .mood-tile').forEach((tile) => {
       tile.classList.toggle('active', tile.dataset.mood === state.selectedMood);
@@ -721,7 +639,7 @@
         state.moodScore = parseFloat(tile.dataset.score);
         saveState();
         renderHome();
-        showToast(`Mood updated to ${state.selectedMood}`);
+        showToast(t('moodUpdatedToast', { mood: getMoodLabel(state.selectedMood) }));
       });
     });
 
@@ -743,14 +661,15 @@
   /* ==================== SCREEN 3: DAILY CHECK-IN ==================== */
   function renderDailyCheckin() {
     const dc = state.dailyCheckin;
-    const total = DAILY_QUESTIONS.length;
-    const currentQ = DAILY_QUESTIONS[dc.step];
+    const questions = I18N.DAILY_QUESTIONS_BY_LANG[getLang()];
+    const total = questions.length;
+    const currentQ = questions[dc.step];
 
     const answered = dc.answers.filter((x) => x !== null).length;
     const pct = dc.tab === 'summary' ? 100 : Math.max(12.5, ((dc.step + 1) / total) * 100);
     document.getElementById('dailyProgressBar').style.width = `${pct}%`;
     document.getElementById('dailyStepCounter').textContent =
-      dc.tab === 'summary' ? 'Done' : `Q${dc.step + 1} / ${total}`;
+      dc.tab === 'summary' ? t('doneLabel') : `Q${dc.step + 1} / ${total}`;
 
     document.querySelectorAll('#dailyFlowTabs .flow-tab').forEach((tab) => {
       tab.classList.toggle('active', tab.dataset.tab === dc.tab);
@@ -763,7 +682,7 @@
       card.innerHTML = `
         <div class="question-meta-row">
           <span class="pill-badge pill-lavender">${currentQ.category}</span>
-          <span class="question-count">Question ${dc.step + 1} of ${total}</span>
+          <span class="question-count">${t('questionOf', { n: dc.step + 1, total })}</span>
         </div>
         <h2 class="question-title">${currentQ.question}</h2>
         <div class="options-stack">
@@ -774,9 +693,9 @@
           `).join('')}
         </div>
         <div class="question-nav-row">
-          <button type="button" class="btn-prev-pill" id="dailyPrevBtn" ${dc.step === 0 ? 'disabled' : ''}>Previous</button>
+          <button type="button" class="btn-prev-pill" id="dailyPrevBtn" ${dc.step === 0 ? 'disabled' : ''}>${t('btnPrevious')}</button>
           <button type="button" class="btn-navy flex-1" id="dailyNextBtn">
-            ${dc.step === total - 1 ? 'Review & Sync' : 'Next question'}
+            ${dc.step === total - 1 ? t('btnReviewSync') : t('btnNextQuestion')}
           </button>
         </div>
       `;
@@ -812,25 +731,25 @@
     } else if (dc.tab === 'review') {
       card.innerHTML = `
         <div class="question-meta-row">
-          <span class="pill-badge pill-lavender">Review &amp; Sync</span>
-          <span class="question-count">${answered} of ${total} answered</span>
+          <span class="pill-badge pill-lavender">${t('tabReview')}</span>
+          <span class="question-count">${t('answeredOf', { n: answered, total })}</span>
         </div>
         <div class="review-list">
-          ${DAILY_QUESTIONS.map((q, idx) => {
+          ${questions.map((q, idx) => {
             const ansIdx = dc.answers[idx];
-            const ansText = ansIdx !== null ? q.options[ansIdx] : 'Not answered yet';
+            const ansText = ansIdx !== null ? q.options[ansIdx] : t('notAnsweredYet');
             return `
               <div class="review-item">
                 <div class="review-item-text">
                   <div class="review-item-q">${idx + 1}. ${q.category}</div>
                   <div class="review-item-a">${ansText}</div>
                 </div>
-                <button type="button" class="review-edit-btn" data-jump="${idx}">Edit</button>
+                <button type="button" class="review-edit-btn" data-jump="${idx}">${t('btnEdit')}</button>
               </div>
             `;
           }).join('')}
         </div>
-        <button type="button" class="btn-navy btn-full" id="syncDailyBtn">Sync &amp; Save Check-in</button>
+        <button type="button" class="btn-navy btn-full" id="syncDailyBtn">${t('btnSyncSave')}</button>
       `;
 
       card.querySelectorAll('.review-edit-btn').forEach((btn) => {
@@ -848,23 +767,23 @@
         dc.tab = 'summary';
         saveState();
         renderDailyCheckin();
-        showToast('Daily check-in saved privately!');
+        showToast(t('dailySavedToast'));
       });
     } else {
       const avgWeight = dc.answers.reduce((acc, v) => acc + (v === null ? 0 : 3 - v), 0) / total;
-      const toneLabel = avgWeight >= 2.2 ? 'Steady & Balanced' : avgWeight >= 1.3 ? 'Gentle & Managing' : 'Needs Soft Care';
+      const toneLabel = avgWeight >= 2.2 ? t('toneSteady') : avgWeight >= 1.3 ? t('toneGentle') : t('toneSoftCare');
       card.innerHTML = `
         <div class="question-meta-row">
-          <span class="pill-badge pill-mint">Saved Privately</span>
-          <span class="question-count">8 of 8 complete</span>
+          <span class="pill-badge pill-mint">${t('savedPrivatelyBadge')}</span>
+          <span class="question-count">${t('complete8of8')}</span>
         </div>
         <div class="summary-score-box">
           <div class="summary-big-score">${toneLabel}</div>
-          <p class="summary-sub">Thank you for checking in, ${state.user.firstName}. Your reflection is synced to your personal mood trend.</p>
+          <p class="summary-sub">${t('dailySummaryDesc', { name: state.user.firstName })}</p>
         </div>
         <div class="question-nav-row">
-          <button type="button" class="btn-soft-outline" id="retakeDailyBtn">Edit answers</button>
-          <button type="button" class="btn-navy flex-1" data-nav="home">Back to Home</button>
+          <button type="button" class="btn-soft-outline" id="retakeDailyBtn">${t('btnEditAnswers')}</button>
+          <button type="button" class="btn-navy flex-1" data-nav="home">${t('btnBackHome')}</button>
         </div>
       `;
 
@@ -890,11 +809,14 @@
   /* ==================== SCREEN 4: WEEKLY WELL-BEING CHECK ==================== */
   function renderWeeklyCheck() {
     const wc = state.weeklyCheck;
-    const total = WEEKLY_QUESTIONS.length;
-    const currentQ = WEEKLY_QUESTIONS[wc.step];
+    const lang = getLang();
+    const questions = I18N.WEEKLY_QUESTIONS_BY_LANG[lang];
+    const scaleLabels = I18N.WEEKLY_SCALE_BY_LANG[lang];
+    const total = questions.length;
+    const currentQ = questions[wc.step];
 
     document.getElementById('weeklyStepCounter').textContent =
-      wc.tab === 'result' ? 'Result' : `${wc.step + 1} of ${total}`;
+      wc.tab === 'result' ? t('resultLabel') : t('ofTotal', { n: wc.step + 1, total });
     const pct = wc.tab === 'result' ? 100 : ((wc.step + 1) / total) * 100;
     document.getElementById('weeklyProgressBar').style.width = `${pct}%`;
 
@@ -909,21 +831,21 @@
       card.innerHTML = `
         <div class="question-meta-row">
           <span class="pill-badge pill-lavender">${currentQ.category}</span>
-          <span class="question-count">Question ${wc.step + 1} of ${total}</span>
+          <span class="question-count">${t('questionOf', { n: wc.step + 1, total })}</span>
         </div>
         <h2 class="question-title">${currentQ.question}</h2>
         <div class="options-stack">
-          ${WEEKLY_SCALE.map((item) => `
-            <button type="button" class="option-pill-btn ${selectedScore === item.score ? 'selected' : ''}" data-score="${item.score}">
-              <span>${item.label}</span>
-              <span class="option-score-badge">${item.score}</span>
+          ${WEEKLY_SCORES.map((score, idx) => `
+            <button type="button" class="option-pill-btn ${selectedScore === score ? 'selected' : ''}" data-score="${score}">
+              <span>${scaleLabels[idx]}</span>
+              <span class="option-score-badge">${score}</span>
             </button>
           `).join('')}
         </div>
         <div class="question-nav-row">
-          <button type="button" class="btn-prev-pill" id="weeklyBackBtn">${wc.step === 0 ? 'Home' : 'Back'}</button>
+          <button type="button" class="btn-prev-pill" id="weeklyBackBtn">${wc.step === 0 ? t('navHome') : t('btnBack')}</button>
           <button type="button" class="btn-navy flex-1" id="weeklyContinueBtn">
-            ${wc.step === total - 1 ? 'See Result' : 'Continue'}
+            ${wc.step === total - 1 ? t('btnSeeResult') : t('btnContinue')}
           </button>
         </div>
       `;
@@ -961,21 +883,21 @@
       const filled = wc.answers.map((v) => (v === null ? 4 : v));
       const rawSum = filled.reduce((a, b) => a + b, 0);
       const pctScore = Math.round((rawSum / 25) * 100);
-      const level = pctScore >= 72 ? 'Thriving Well-being' : pctScore >= 50 ? 'Moderate Balance' : 'Extra Care Suggested';
+      const level = pctScore >= 72 ? t('levelThriving') : pctScore >= 50 ? t('levelModerate') : t('levelExtraCare');
 
       card.innerHTML = `
         <div class="question-meta-row">
-          <span class="pill-badge pill-cyan">WHO-5 Index</span>
-          <span class="question-count">Completed</span>
+          <span class="pill-badge pill-cyan">${t('who5Badge')}</span>
+          <span class="question-count">${t('completedLabel')}</span>
         </div>
         <div class="summary-score-box">
           <div class="summary-big-score">${pctScore}%</div>
           <div style="font-weight:800; color:var(--navy); margin-top:4px;">${level}</div>
-          <p class="summary-sub">Based on your 5 weekly reflections. Try a 3-min mindful breath or book a gentle check-in with a counselor anytime.</p>
+          <p class="summary-sub">${t('weeklySummaryDesc')}</p>
         </div>
         <div class="question-nav-row">
-          <button type="button" class="btn-soft-outline" data-nav="counseling">Talk to Counselor</button>
-          <button type="button" class="btn-navy flex-1" data-nav="home">Back to Home</button>
+          <button type="button" class="btn-soft-outline" data-nav="counseling">${t('btnTalkCounselor')}</button>
+          <button type="button" class="btn-navy flex-1" data-nav="home">${t('btnBackHome')}</button>
         </div>
       `;
     }
@@ -992,6 +914,16 @@
   }
 
   /* ==================== SCREEN 5: LEARN ==================== */
+  function getLocalizedBook(baseBook) {
+    const tBook = I18N.BOOKS_BY_LANG[getLang()][baseBook.id];
+    return { ...baseBook, ...tBook };
+  }
+
+  function getLocalizedVideo(baseVid) {
+    const tVid = I18N.VIDEOS_BY_LANG[getLang()][baseVid.id];
+    return { ...baseVid, ...tVid };
+  }
+
   function renderLearn() {
     const query = state.learn.search.trim().toLowerCase();
     const filter = state.learn.filter;
@@ -1000,10 +932,13 @@
       tab.classList.toggle('active', tab.dataset.filter === filter);
     });
 
-    const filteredBooks = BOOKS_DATA.filter((b) =>
-      !query || b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query) || b.badge.toLowerCase().includes(query)
+    const books = BOOKS_DATA.map(getLocalizedBook);
+    const videos = VIDEOS_DATA.map(getLocalizedVideo);
+
+    const filteredBooks = books.filter((b) =>
+      !query || b.title.toLowerCase().includes(query) || (b.author || '').toLowerCase().includes(query) || b.badge.toLowerCase().includes(query)
     );
-    const filteredVideos = VIDEOS_DATA.filter((v) =>
+    const filteredVideos = videos.filter((v) =>
       !query || v.title.toLowerCase().includes(query) || v.tag.toLowerCase().includes(query)
     );
 
@@ -1027,7 +962,7 @@
                   <h3 class="book-title">${book.title}</h3>
                   <p class="book-author">${book.author}</p>
                   <div class="book-actions-row">
-                    <button type="button" class="btn-read-sm" data-read-book="${book.id}">Read now</button>
+                    <button type="button" class="btn-read-sm" data-read-book="${book.id}">${t('btnReadNow')}</button>
                     <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-bookmark="${book.id}" aria-label="Bookmark">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                     </button>
@@ -1048,11 +983,11 @@
                 </div>
                 <p class="book-author">${book.author}</p>
               </div>
-              <button type="button" class="btn-read-outline" data-read-book="${book.id}">Read</button>
+              <button type="button" class="btn-read-outline" data-read-book="${book.id}">${t('btnRead')}</button>
             </div>
           `;
         }).join('')
-      : `<div class="card"><p class="muted-label">No books match "${query}".</p></div>`;
+      : `<div class="card"><p class="muted-label">${t('noBooksMatch', { query })}</p></div>`;
 
     const videosList = document.getElementById('learnVideosList');
     videosList.innerHTML = filteredVideos.length
@@ -1071,7 +1006,7 @@
                 ${!vid.hasProgressBar ? `<span class="pill-badge pill-mint" style="margin-bottom:4px;">${vid.tag}</span>` : ''}
                 <h3 class="book-title">${vid.title}</h3>
                 ${vid.hasProgressBar
-                  ? `<p class="book-author">${pct === 100 ? 'Completed · 100%' : `1:15 left · ${pct}%`}</p>
+                  ? `<p class="book-author">${pct === 100 ? t('completed100') : `${vid.leftPrefix} · ${pct}%`}</p>
                      <div class="video-progress-bar"><div class="video-progress-fill" style="width:${pct}%"></div></div>`
                   : ''}
               </div>
@@ -1081,7 +1016,7 @@
             </div>
           `;
         }).join('')
-      : `<div class="card"><p class="muted-label">No guided videos match "${query}".</p></div>`;
+      : `<div class="card"><p class="muted-label">${t('noVideosMatch', { query })}</p></div>`;
 
     booksList.querySelectorAll('[data-read-book]').forEach((btn) => {
       btn.addEventListener('click', () => openBookReader(btn.dataset.readBook));
@@ -1094,10 +1029,10 @@
         const idx = state.learn.bookmarks.indexOf(id);
         if (idx >= 0) {
           state.learn.bookmarks.splice(idx, 1);
-          showToast('Removed from bookmarks');
+          showToast(t('removedBookmarkToast'));
         } else {
           state.learn.bookmarks.push(id);
-          showToast('Saved to your library');
+          showToast(t('savedBookmarkToast'));
         }
         saveState();
         renderLearn();
@@ -1110,26 +1045,28 @@
   }
 
   function openBookReader(bookId) {
-    const book = BOOKS_DATA.find((b) => b.id === bookId);
-    if (!book) return;
+    const base = BOOKS_DATA.find((b) => b.id === bookId);
+    if (!base) return;
+    const book = getLocalizedBook(base);
     openModal(
       book.title,
       `<span class="pill-badge pill-lavender" style="align-self:flex-start;">${book.author}</span>
-       <p><strong>Overview:</strong> ${book.summary}</p>
+       <p><strong>${t('overviewLabel')}</strong> ${book.summary}</p>
        ${book.chapters.map((ch) => `<div style="background:var(--blush);padding:11px;border-radius:14px;border:1px solid var(--blush-border);color:var(--navy);">${ch}</div>`).join('')}
-       <button type="button" class="btn-navy btn-full" id="finishBookBtn">Mark Chapter Read</button>`,
+       <button type="button" class="btn-navy btn-full" id="finishBookBtn">${t('btnMarkRead')}</button>`,
       (body) => {
         body.querySelector('#finishBookBtn').addEventListener('click', () => {
           closeModal();
-          showToast('Reading progress saved');
+          showToast(t('readingSavedToast'));
         });
       }
     );
   }
 
   function openVideoPlayer(videoId) {
-    const vid = VIDEOS_DATA.find((v) => v.id === videoId);
-    if (!vid) return;
+    const base = VIDEOS_DATA.find((v) => v.id === videoId);
+    if (!base) return;
+    const vid = getLocalizedVideo(base);
     let seconds = 0;
     let running = true;
 
@@ -1141,8 +1078,8 @@
          <div style="font-size:12px;font-weight:700;color:var(--cyan-text);margin-top:4px;">${vid.breathCycle}</div>
        </div>
        <div class="question-nav-row">
-         <button type="button" class="btn-soft-outline" id="togglePlayBtn">Pause</button>
-         <button type="button" class="btn-navy flex-1" id="completeSessionBtn">Complete Session</button>
+         <button type="button" class="btn-soft-outline" id="togglePlayBtn">${t('btnPause')}</button>
+         <button type="button" class="btn-navy flex-1" id="completeSessionBtn">${t('btnCompleteSession')}</button>
        </div>`,
       (body) => {
         const display = body.querySelector('#breathTimerDisplay');
@@ -1158,7 +1095,7 @@
 
         toggleBtn.addEventListener('click', () => {
           running = !running;
-          toggleBtn.textContent = running ? 'Pause' : 'Resume';
+          toggleBtn.textContent = running ? t('btnPause') : t('btnResume');
         });
 
         body.querySelector('#completeSessionBtn').addEventListener('click', () => {
@@ -1166,7 +1103,7 @@
           saveState();
           closeModal();
           renderLearn();
-          showToast('Mindful session completed!');
+          showToast(t('mindfulCompletedToast'));
         });
       }
     );
@@ -1189,22 +1126,30 @@
 
   /* ==================== SCREEN 6: TRACK ==================== */
   function renderTrack() {
+    const lang = getLang();
+    const habitTexts = I18N.HABITS_BY_LANG[lang];
     const doneCount = state.habits.filter((h) => h.done).length;
-    document.getElementById('checklistCounter').textContent = `${doneCount} of ${state.habits.length} done`;
-    document.getElementById('trackStreakPill').textContent = `${Math.max(5, state.user.streak - 2)}-day streak`;
+    document.getElementById('checklistCounter').textContent = t('doneCounter', {
+      done: doneCount,
+      total: state.habits.length
+    });
+    document.getElementById('trackStreakPill').textContent = `${Math.max(5, state.user.streak - 2)}${t('dayStreakSuffix')}`;
 
     const grid = document.getElementById('habitChecklistGrid');
-    grid.innerHTML = state.habits.map((h) => `
-      <button type="button" class="habit-tile ${h.done ? 'done' : ''}" data-habit="${h.id}">
-        <span class="habit-check-circle">
-          ${h.done ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
-        </span>
-        <span>
-          <span class="habit-name">${h.title}</span>
-          <span class="habit-sub">${h.target}</span>
-        </span>
-      </button>
-    `).join('');
+    grid.innerHTML = state.habits.map((h) => {
+      const text = habitTexts[h.id];
+      return `
+        <button type="button" class="habit-tile ${h.done ? 'done' : ''}" data-habit="${h.id}">
+          <span class="habit-check-circle">
+            ${h.done ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+          </span>
+          <span>
+            <span class="habit-name">${text.title}</span>
+            <span class="habit-sub">${text.target}</span>
+          </span>
+        </button>
+      `;
+    }).join('');
 
     grid.querySelectorAll('.habit-tile').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1213,7 +1158,8 @@
           item.done = !item.done;
           saveState();
           renderTrack();
-          showToast(item.done ? `${item.title} checked off!` : `${item.title} unchecked`);
+          const title = habitTexts[item.id].title;
+          showToast(t(item.done ? 'habitCheckedToast' : 'habitUncheckedToast', { title }));
         }
       });
     });
@@ -1222,6 +1168,11 @@
   }
 
   /* ==================== SCREEN 7: COUNSELING ==================== */
+  function getLocalizedPsychologist(baseP) {
+    const tP = I18N.PSYCHOLOGISTS_BY_LANG[getLang()][baseP.id];
+    return { ...baseP, ...tP };
+  }
+
   function renderCounseling() {
     const view = state.counseling.view;
     document.querySelectorAll('#counselingViewToggle .seg-btn').forEach((btn) => {
@@ -1235,9 +1186,9 @@
       chip.classList.toggle('active', chip.dataset.chip === state.counseling.chip);
     });
 
-    const filtered = PSYCHOLOGISTS_DATA.filter(
-      (p) => state.counseling.chip === 'all' || p.tags.includes(state.counseling.chip)
-    );
+    const filtered = PSYCHOLOGISTS_DATA
+      .filter((p) => state.counseling.chip === 'all' || p.tags.includes(state.counseling.chip))
+      .map(getLocalizedPsychologist);
 
     const listEl = document.getElementById('psychologistsList');
     listEl.innerHTML = filtered.map((p) => `
@@ -1251,8 +1202,8 @@
           <p class="psych-meta">${p.meta}</p>
           <div class="psych-actions-row">
             <span class="price-badge">${p.price}</span>
-            <button type="button" class="btn-profile-sm" data-psych-profile="${p.id}">Profile</button>
-            <button type="button" class="btn-book-sm" data-psych-book="${p.id}">Book Session</button>
+            <button type="button" class="btn-profile-sm" data-psych-profile="${p.id}">${t('btnProfile')}</button>
+            <button type="button" class="btn-book-sm" data-psych-book="${p.id}">${t('btnBookSession')}</button>
           </div>
         </div>
       </div>
@@ -1269,9 +1220,9 @@
     if (state.counseling.sessions.length === 0) {
       sessionsEl.innerHTML = `
         <div class="card" style="text-align:center; padding:24px 16px;">
-          <h3 class="card-title">No upcoming sessions yet</h3>
-          <p class="card-sub" style="margin:6px 0 14px;">Book a private chat or video session with a licensed psychologist.</p>
-          <button type="button" class="btn-navy" id="browsePsychBtn">Browse Psychologists</button>
+          <h3 class="card-title">${t('noSessionsTitle')}</h3>
+          <p class="card-sub" style="margin:6px 0 14px;">${t('noSessionsSub')}</p>
+          <button type="button" class="btn-navy" id="browsePsychBtn">${t('btnBrowsePsych')}</button>
         </div>
       `;
       sessionsEl.querySelector('#browsePsychBtn').addEventListener('click', () => {
@@ -1284,12 +1235,12 @@
         <div class="card">
           <div class="card-header-row">
             <h3 class="psych-name">${s.psychName}</h3>
-            <span class="pill-badge pill-mint">${s.mode}</span>
+            <span class="pill-badge pill-mint">${s.mode === 'Chat' ? t('privateChat') : t('videoCall')}</span>
           </div>
-          <p class="psych-meta" style="margin:4px 0 10px;">${s.slot} · Private &amp; encrypted</p>
+          <p class="psych-meta" style="margin:4px 0 10px;">${s.slot} · ${t('privateEncrypted')}</p>
           <div class="question-nav-row">
-            <button type="button" class="btn-soft-outline" data-cancel-session="${s.id}">Cancel</button>
-            <button type="button" class="btn-navy flex-1" data-join-session="${s.id}">Join Room</button>
+            <button type="button" class="btn-soft-outline" data-cancel-session="${s.id}">${t('btnCancel')}</button>
+            <button type="button" class="btn-navy flex-1" data-join-session="${s.id}">${t('btnJoinRoom')}</button>
           </div>
         </div>
       `).join('');
@@ -1299,33 +1250,34 @@
           state.counseling.sessions = state.counseling.sessions.filter((s) => s.id !== btn.dataset.cancelSession);
           saveState();
           renderCounseling();
-          showToast('Session cancelled');
+          showToast(t('sessionCancelledToast'));
         });
       });
 
       sessionsEl.querySelectorAll('[data-join-session]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          showToast('Private counseling room is ready');
+          showToast(t('roomReadyToast'));
         });
       });
     }
   }
 
   function openPsychProfileModal(psychId) {
-    const p = PSYCHOLOGISTS_DATA.find((x) => x.id === psychId);
-    if (!p) return;
+    const base = PSYCHOLOGISTS_DATA.find((x) => x.id === psychId);
+    if (!base) return;
+    const p = getLocalizedPsychologist(base);
     openModal(
       p.name,
       `<div style="display:flex;align-items:center;gap:12px;">
          <div class="psych-avatar">${getAvatarSVG(p.avatarColor, p.hairColor)}</div>
          <div>
-           <div style="font-weight:800;color:var(--navy);">★ ${p.rating} · Verified HIMPSI</div>
+           <div style="font-weight:800;color:var(--navy);">★ ${p.rating} · ${t('verifiedHimpsi')}</div>
            <div style="font-size:11.5px;color:var(--text-sec);">${p.meta}</div>
          </div>
        </div>
        <p>${p.bio}</p>
        <span class="price-badge" style="align-self:flex-start;">${p.price}</span>
-       <button type="button" class="btn-navy btn-full" id="modalBookFromProfile">Book Session</button>`,
+       <button type="button" class="btn-navy btn-full" id="modalBookFromProfile">${t('btnBookSession')}</button>`,
       (body) => {
         body.querySelector('#modalBookFromProfile').addEventListener('click', () => {
           closeModal();
@@ -1336,17 +1288,18 @@
   }
 
   function openBookSessionModal(psychId) {
-    const p = PSYCHOLOGISTS_DATA.find((x) => x.id === psychId);
-    if (!p) return;
+    const base = PSYCHOLOGISTS_DATA.find((x) => x.id === psychId);
+    if (!base) return;
+    const p = getLocalizedPsychologist(base);
     let selectedMode = 'Video';
     let selectedSlot = p.slots[0];
 
     openModal(
-      `Book · ${p.name}`,
-      `<p>Choose session format &amp; available time:</p>
+      `${t('bookTitlePrefix')} · ${p.name}`,
+      `<p>${t('chooseFormatSlot')}</p>
        <div class="segmented-pill" id="modalModeGroup" style="align-self:flex-start;">
-         <button type="button" class="seg-btn active" data-mode="Video">Video Call</button>
-         <button type="button" class="seg-btn" data-mode="Chat">Private Chat</button>
+         <button type="button" class="seg-btn active" data-mode="Video">${t('videoCall')}</button>
+         <button type="button" class="seg-btn" data-mode="Chat">${t('privateChat')}</button>
        </div>
        <div class="options-stack" id="modalSlotGroup">
          ${p.slots.map((slot, idx) => `
@@ -1356,7 +1309,7 @@
            </button>
          `).join('')}
        </div>
-       <button type="button" class="btn-navy btn-full" id="confirmBookingBtn">Confirm Booking</button>`,
+       <button type="button" class="btn-navy btn-full" id="confirmBookingBtn">${t('btnConfirmBooking')}</button>`,
       (body) => {
         body.querySelectorAll('#modalModeGroup .seg-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1381,7 +1334,7 @@
           saveState();
           closeModal();
           renderCounseling();
-          showToast('Counseling session booked!');
+          showToast(t('sessionBookedToast'));
         });
       }
     );
@@ -1413,28 +1366,31 @@
     document.getElementById('profileUserRole').textContent = state.user.role;
     document.getElementById('profileStreakBadge').innerHTML = `
       <svg width="12" height="12" viewBox="0 0 24 24" fill="#18A4B4"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-7 2 1 4 3.5 4 7a8 8 0 1 1-16 0c0-4 3-7 8-10z"/></svg>
-      ${state.user.streak}d streak
+      ${state.user.streak}d
     `;
 
     document.getElementById('preCompanyBtnLabel').textContent = state.preCompanyResult
-      ? `Readiness score: ${state.preCompanyResult}% · Retake`
-      : 'Start pre-company test (5 min)';
+      ? t('retakePreCompanyBtn', { score: state.preCompanyResult })
+      : t('startPreCompanyBtn');
 
     document.getElementById('shareMoodToggle').checked = state.privacy.moodTrend;
     document.getElementById('shareActivityToggle').checked = state.privacy.activity;
     document.getElementById('shareParticipationToggle').checked = state.privacy.participation;
+
+    renderLanguageControls();
   }
 
   function openPreCompanyTestModal() {
     let idx = 0;
-    const answers = Array(PRE_COMPANY_QUESTIONS.length).fill(0);
+    const questions = I18N.PRE_COMPANY_BY_LANG[getLang()];
+    const answers = Array(questions.length).fill(0);
 
     function drawQuestion(body) {
-      const item = PRE_COMPANY_QUESTIONS[idx];
+      const item = questions[idx];
       body.innerHTML = `
         <div class="question-meta-row" style="margin-bottom:4px;">
           <span class="pill-badge pill-mint">${item.pillar}</span>
-          <span class="question-count">${idx + 1} of ${PRE_COMPANY_QUESTIONS.length}</span>
+          <span class="question-count">${t('ofTotal', { n: idx + 1, total: questions.length })}</span>
         </div>
         <h4 style="font-size:15px;font-weight:800;color:var(--navy);">${item.q}</h4>
         <div class="options-stack" style="margin-bottom:6px;">
@@ -1445,7 +1401,7 @@
           `).join('')}
         </div>
         <button type="button" class="btn-navy btn-full" id="pcNextBtn">
-          ${idx === PRE_COMPANY_QUESTIONS.length - 1 ? 'Finish Evaluation' : 'Next Pillar'}
+          ${idx === questions.length - 1 ? t('btnFinishEval') : t('btnNextPillar')}
         </button>
       `;
 
@@ -1457,7 +1413,7 @@
       });
 
       body.querySelector('#pcNextBtn').addEventListener('click', () => {
-        if (idx < PRE_COMPANY_QUESTIONS.length - 1) {
+        if (idx < questions.length - 1) {
           idx++;
           drawQuestion(body);
         } else {
@@ -1466,12 +1422,12 @@
           saveState();
           closeModal();
           renderProfile();
-          showToast(`Pre-company readiness: ${state.preCompanyResult}%`);
+          showToast(t('preCompanyToast', { score: state.preCompanyResult }));
         }
       });
     }
 
-    openModal('Pre-Company Assessment', '', drawQuestion);
+    openModal(t('preCompanyModalTitle'), '', drawQuestion);
   }
 
   function bindProfile() {
@@ -1482,36 +1438,36 @@
       state.privacy.activity = document.getElementById('shareActivityToggle').checked;
       state.privacy.participation = document.getElementById('shareParticipationToggle').checked;
       saveState();
-      showToast('Anonymous sharing preferences saved');
+      showToast(t('privacySavedToast'));
     });
 
     document.getElementById('signOutBtn').addEventListener('click', () => {
-      showToast('Signed out safely');
+      showToast(t('signedOutToast'));
       navigateTo('login');
     });
   }
 
-  /* ==================== GLOBAL SOS & NAVIGATION BINDINGS ==================== */
+  /* ==================== GLOBAL SOS, LANGUAGE & NAVIGATION ==================== */
   function openSosModal() {
     openModal(
-      'Immediate Crisis Support',
+      t('sosModalTitle'),
       `<div style="background:#ffe7ea;border:1px solid #f7c2c9;border-radius:16px;padding:12px;color:#931e31;">
-         <strong>You are not alone.</strong> Free, confidential emergency mental health support is available 24/7.
+         ${t('sosBannerHtml')}
        </div>
        <div style="display:flex;flex-direction:column;gap:8px;">
          <div class="review-item">
            <div>
              <div class="review-item-q">Layanan SEJIWA (Kemenkes RI)</div>
-             <div class="review-item-a">119 ext. 8 · 24/7 Counseling</div>
+             <div class="review-item-a">${t('sejiwaSub')}</div>
            </div>
-           <a href="tel:119" class="btn-navy-xs" style="text-decoration:none;">Call 119</a>
+           <a href="tel:119" class="btn-navy-xs" style="text-decoration:none;">${t('call119')}</a>
          </div>
          <div class="review-item">
            <div>
              <div class="review-item-q">Into The Light Indonesia</div>
-             <div class="review-item-a">Crisis &amp; peer guidance directory</div>
+             <div class="review-item-a">${t('itlSub')}</div>
            </div>
-           <button type="button" class="btn-read-outline" id="sosGroundBtn">Breathe</button>
+           <button type="button" class="btn-read-outline" id="sosGroundBtn">${t('btnBreathe')}</button>
          </div>
        </div>`,
       (body) => {
@@ -1524,7 +1480,31 @@
   }
 
   function bindGlobal() {
+    const langBtn = document.getElementById('langSwitcherBtn');
+    const langMenu = document.getElementById('langMenu');
+    const langWrap = document.getElementById('langDropdownWrap');
+
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = langMenu.classList.contains('hidden');
+      langMenu.classList.toggle('hidden', !willOpen);
+      langBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+
     document.body.addEventListener('click', (e) => {
+      const langTarget = e.target.closest('[data-set-lang]');
+      if (langTarget) {
+        langMenu.classList.add('hidden');
+        langBtn.setAttribute('aria-expanded', 'false');
+        setLanguage(langTarget.dataset.setLang);
+        return;
+      }
+
+      if (!langWrap.contains(e.target)) {
+        langMenu.classList.add('hidden');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+
       const navTarget = e.target.closest('[data-nav]');
       if (navTarget) {
         navigateTo(navTarget.dataset.nav);
@@ -1540,6 +1520,7 @@
 
   /* ==================== INIT ==================== */
   hydrateStaticSVGs();
+  applyStaticTranslations();
   bindAuth();
   bindHome();
   bindDailyCheckin();
